@@ -265,8 +265,8 @@
                 <h2 class="font-display text-lg sm:text-[22px] font-extrabold text-white tracking-tight leading-tight drop-shadow-[0_2px_8px_rgba(0,10,60,0.65)]">
                   PROGRAMMATION DES PARTAGES DE MÉDITATION
                 </h2>
-                <div class="mt-2 inline-block bg-gradient-to-r bg-[#fda501] text-white rounded-full px-4 py-1 shadow-sm">
-                  <p id="poster-semaine" class="text-[11px] sm:text-xs font-bold tracking-wide">
+                <div class="mt-2.5 w-full bg-[#fda501] text-white rounded-xl px-4 py-2 shadow-md">
+                  <p id="poster-semaine" class="text-sm sm:text-base font-extrabold tracking-wide text-center">
                     Semaine du Lundi 14 au Samedi 19 Décembre 2026
                   </p>
                 </div>
@@ -1098,26 +1098,23 @@
       ctx.fillText("PROGRAMMATION DES PARTAGES DE MÉDITATION", SIZE / 2, 180);
       ctx.restore();
 
-      // Pilule semaine orange-or
-      const pillW = 720;
-      const pillH = 44;
-      const pillGrad = ctx.createLinearGradient((SIZE - pillW) / 2, 0, (SIZE + pillW) / 2, 0);
-      pillGrad.addColorStop(0, "#fda501");
-      pillGrad.addColorStop(1, "#fda501");
-      ctx.fillStyle = pillGrad;
+      // Bandeau semaine pleine largeur, grande police grasse
+      const tableX = 64;
+      const tableW = SIZE - 128;
+      const pillW = tableW;
+      const pillH = 58;
+      ctx.fillStyle = "#fda501";
       ctx.beginPath();
-      ctx.roundRect((SIZE - pillW) / 2, 202, pillW, pillH, 22);
+      ctx.roundRect(tableX, 198, pillW, pillH, 14);
       ctx.fill();
 
       ctx.textAlign = "center";
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 21px Inter, Arial, sans-serif";
-      ctx.fillText(state.semaine || DEFAULTS.semaine, SIZE / 2, 231, pillW - 36);
+      ctx.font = "800 30px Inter, Arial, sans-serif";
+      ctx.fillText(state.semaine || DEFAULTS.semaine, SIZE / 2, 237, pillW - 40);
 
       // Tableau Calendrier Hebdomadaire
-      const tableX = 64;
-      const tableW = SIZE - 128;
-      let curY = 272;
+      let curY = 276;
 
       // En-tête bleu royal
       ctx.fillStyle = "#0000fe";
@@ -1153,7 +1150,7 @@
       curY += 46;
 
       // Lignes des 6 jours (50% / 50% en verre bleu translucide pour laisser voir le filigrane)
-      const rowH = 81;
+      const rowH = 80;
       DAYS.forEach((d, idx) => {
         ctx.fillStyle = idx % 2 === 0 ? "rgba(3, 20, 96, 0.34)" : "rgba(6, 30, 125, 0.42)";
         ctx.fillRect(tableX, curY, tableW, rowH);
@@ -1205,7 +1202,7 @@
       ctx.strokeStyle = "#bfdbfe";
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.roundRect(tableX, 272, tableW, curY - 272, 16);
+      ctx.roundRect(tableX, 276, tableW, curY - 276, 16);
       ctx.stroke();
 
       // Bloc NB
