@@ -279,7 +279,7 @@
                 <span class="text-[11px] sm:text-xs font-extrabold tracking-[0.18em] uppercase">Calendrier Hebdomadaire</span>
               </div>
 
-              <div class="grid grid-cols-2 bg-[#021054]/60 border-b border-white/20 text-[10px] font-bold uppercase tracking-wider text-amber-300">
+              <div class="grid grid-cols-2 bg-[#021054]/60 border-b border-white/20 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-300">
                 <div class="px-3 py-1.5 border-r border-white/15 text-center">Jour</div>
                 <div class="px-4 sm:px-5 py-1.5 text-left">Intervenant(e)</div>
               </div>
@@ -496,7 +496,7 @@
       { key: "mercredi", label: "MERCREDI", badgeBg: "#0000fe", badgeText: "#ffffff", rowTint: "#ffffff" },
       { key: "jeudi", label: "JEUDI", badgeBg: "#fda501", badgeText: "#ffffff", rowTint: "#fafcff" },
       { key: "vendredi", label: "VENDREDI", badgeBg: "#0000fe", badgeText: "#ffffff", rowTint: "#ffffff" },
-      { key: "samedi", label: "SAMEDI", badgeBg: "#0f172a", badgeText: "#ffffff", rowTint: "#fafcff" }
+      { key: "samedi", label: "SAMEDI", badgeBg: "#fda501", badgeText: "#ffffff", rowTint: "#fafcff" }
     ];
 
     const DEFAULTS = {
@@ -975,13 +975,17 @@
       return lines.length * lineHeight;
     }
 
-    // Export PNG au format carré 1200 x 1200 px
+    // Export PNG haute définition au format carré 2400 x 2400 px (échelle x2)
     function downloadPosterAsPng() {
       const SIZE = 1200;
+      const SCALE = 2;
       const canvas = document.createElement("canvas");
-      canvas.width = SIZE;
-      canvas.height = SIZE;
+      canvas.width = SIZE * SCALE;
+      canvas.height = SIZE * SCALE;
       const ctx = canvas.getContext("2d");
+      ctx.scale(SCALE, SCALE);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
 
       // Fond bleu royal profond (inspiré du style 68010)
       const bgGrad = ctx.createLinearGradient(0, 0, 0, SIZE);
@@ -1105,9 +1109,10 @@
       ctx.roundRect((SIZE - pillW) / 2, 202, pillW, pillH, 22);
       ctx.fill();
 
+      ctx.textAlign = "center";
       ctx.fillStyle = "#ffffff";
       ctx.font = "bold 21px Inter, Arial, sans-serif";
-      ctx.fillText(state.semaine || DEFAULTS.semaine, SIZE / 2, 231);
+      ctx.fillText(state.semaine || DEFAULTS.semaine, SIZE / 2, 231, pillW - 36);
 
       // Tableau Calendrier Hebdomadaire
       const tableX = 64;
@@ -1129,26 +1134,26 @@
       // Sous-en-tête colonnes (50% / 50%)
       const halfW = tableW / 2;
       ctx.fillStyle = "rgba(2, 16, 84, 0.60)";
-      ctx.fillRect(tableX, curY, tableW, 40);
+      ctx.fillRect(tableX, curY, tableW, 46);
       ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(tableX, curY + 40);
-      ctx.lineTo(tableX + tableW, curY + 40);
+      ctx.moveTo(tableX, curY + 46);
+      ctx.lineTo(tableX + tableW, curY + 46);
       ctx.moveTo(tableX + halfW, curY);
-      ctx.lineTo(tableX + halfW, curY + 40);
+      ctx.lineTo(tableX + halfW, curY + 46);
       ctx.stroke();
 
       ctx.fillStyle = "#fcd34d";
-      ctx.font = "bold 16px Inter, Arial, sans-serif";
+      ctx.font = "800 21px Inter, Arial, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("JOUR", tableX + halfW / 2, curY + 26);
+      ctx.fillText("JOUR", tableX + halfW / 2, curY + 30);
       ctx.textAlign = "left";
-      ctx.fillText("INTERVENANT(E)", tableX + halfW + 32, curY + 26);
-      curY += 40;
+      ctx.fillText("INTERVENANT(E)", tableX + halfW + 32, curY + 30);
+      curY += 46;
 
       // Lignes des 6 jours (50% / 50% en verre bleu translucide pour laisser voir le filigrane)
-      const rowH = 82;
+      const rowH = 81;
       DAYS.forEach((d, idx) => {
         ctx.fillStyle = idx % 2 === 0 ? "rgba(3, 20, 96, 0.34)" : "rgba(6, 30, 125, 0.42)";
         ctx.fillRect(tableX, curY, tableW, rowH);
